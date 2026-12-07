@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ondulations — Animation de vagues sur fond noir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="wave-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">ONDULATIONS</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="music-toggle" class="pill-btn music-btn" type="button" aria-pressed="false">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="music-toggle-label">Musique</span>
+      </button>
+      <button id="zen-toggle" class="pill-btn" type="button" aria-pressed="false">
+        Mode Zen
+      </button>
+    </div>
+  </header>
+
+  <main id="hero-content" class="hero">
+    <p class="eyebrow">EXPÉRIENCE VISUELLE INTERACTIVE</p>
+    <h1>L'harmonie des <em>vagues</em> dans l'obscurité</h1>
+    <p class="subtitle">
+      Des nappes lumineuses animées en temps réel, sensibles au mouvement de votre curseur.
+    </p>
+    <div class="hero-actions">
+      <button id="explore-btn" class="primary-btn" type="button">
+        Personnaliser les vagues
+      </button>
+      <button id="pause-btn" class="secondary-btn" type="button" aria-pressed="false">
+        Mettre en pause
+      </button>
+    </div>
+    <a href="#cubes-section" class="scroll-hint">
+      <span>Explorer les cubes 3D</span>
+      <span class="scroll-arrow" aria-hidden="true">&#8595;</span>
+    </a>
+  </main>
+
+  <section id="cubes-section" class="cubes-section" aria-label="Cubes fluorescents 3D">
+    <div class="cubes-header">
+      <p class="eyebrow">SCULPTURES LUMINEUSES 3D</p>
+      <h2>Trois cubes <em>fluorescents</em></h2>
+      <p class="cubes-subtitle">
+        Faites pivoter chaque cube en 3D, activez sa rotation libre, échangez leur ordre librement ou cliquez sur un cube pour ouvrir sa pyramide scintillante.
+      </p>
+      <div class="cubes-toolbar" role="toolbar" aria-label="Modes d'interaction des cubes">
+        <div class="mode-switch" role="group" aria-label="Mode d'interaction">
+          <button id="mode-rotate-btn" class="pill-btn is-active" type="button" aria-pressed="true">
+            Mode Tourner
+          </button>
+          <button id="mode-swap-btn" class="pill-btn" type="button" aria-pressed="false">
+            Mode Interchanger
+          </button>
+        </div>
+        <button id="free-spin-all-btn" class="pill-btn is-active" type="button" aria-pressed="true">
+          Rotation libre : Activée
+        </button>
+        <button id="reset-order-btn" class="pill-btn" type="button">
+          Réinitialiser l'ordre
+        </button>
+      </div>
+    </div>
+
+    <div id="cubes-stage" class="cubes-stage">
+      <article class="cube-card" data-cube-id="1" data-href="pyramide-1.html" style="--cube-color: #ff2bd6; --cube-glow: rgba(255, 43, 214, 0.55);">
+        <div class="cube-viewport" tabindex="0" role="button" aria-label="Cube 1 Magenta fluorescent : glisser pour tourner, cliquer pour ouvrir la pyramide sur fond noir">
+          <div class="cube-3d">
+            <div class="cube-face face-front"></div>
+            <div class="cube-face face-back"></div>
+            <div class="cube-face face-right"></div>
+            <div class="cube-face face-left"></div>
+            <div class="cube-face face-top"></div>
+            <div class="cube-face face-bottom"></div>
+            <div class="cube-core"></div>
+          </div>
+        </div>
+        <div class="cube-meta">
+          <span class="cube-badge">Cube 01 &bull; Fond Noir</span>
+          <h3>Prisme Magenta</h3>
+          <div class="cube-controls">
+            <button class="mini-btn spin-toggle is-active" type="button" aria-pressed="true" title="Activer ou couper la rotation libre">
+              Rotation libre
+            </button>
+            <button class="mini-btn swap-handle" type="button" draggable="false" title="Glisser ou cliquer pour interchanger avec un autre cube">
+              &#8644; Échanger
+            </button>
+            <a class="mini-btn open-link" href="pyramide-1.html">Ouvrir &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="cube-card" data-cube-id="2" data-href="pyramide-2.html" style="--cube-color: #39ff14; --cube-glow: rgba(57, 255, 20, 0.52);">
+        <div class="cube-viewport" tabindex="0" role="button" aria-label="Cube 2 Vert néon fluorescent : glisser pour tourner, cliquer pour ouvrir la pyramide sur fond vert-noir">
+          <div class="cube-3d">
+            <div class="cube-face face-front"></div>
+            <div class="cube-face face-back"></div>
+            <div class="cube-face face-right"></div>
+            <div class="cube-face face-left"></div>
+            <div class="cube-face face-top"></div>
+            <div class="cube-face face-bottom"></div>
+            <div class="cube-core"></div>
+          </div>
+        </div>
+        <div class="cube-meta">
+          <span class="cube-badge">Cube 02 &bull; Fond Vert-Noir</span>
+          <h3>Prisme Émeraude</h3>
+          <div class="cube-controls">
+            <button class="mini-btn spin-toggle is-active" type="button" aria-pressed="true" title="Activer ou couper la rotation libre">
+              Rotation libre
+            </button>
+            <button class="mini-btn swap-handle" type="button" draggable="false" title="Glisser ou cliquer pour interchanger avec un autre cube">
+              &#8644; Échanger
+            </button>
+            <a class="mini-btn open-link" href="pyramide-2.html">Ouvrir &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="cube-card" data-cube-id="3" data-href="pyramide-3.html" style="--cube-color: #2997ff; --cube-glow: rgba(41, 151, 255, 0.58);">
+        <div class="cube-viewport" tabindex="0" role="button" aria-label="Cube 3 Bleu néon fluorescent : glisser pour tourner, cliquer pour ouvrir la pyramide sur fond bleu-noir">
+          <div class="cube-3d">
+            <div class="cube-face face-front"></div>
+            <div class="cube-face face-back"></div>
+            <div class="cube-face face-right"></div>
+            <div class="cube-face face-left"></div>
+            <div class="cube-face face-top"></div>
+            <div class="cube-face face-bottom"></div>
+            <div class="cube-core"></div>
+          </div>
+        </div>
+        <div class="cube-meta">
+          <span class="cube-badge">Cube 03 &bull; Fond Bleu-Noir</span>
+          <h3>Prisme Cobalt</h3>
+          <div class="cube-controls">
+            <button class="mini-btn spin-toggle is-active" type="button" aria-pressed="true" title="Activer ou couper la rotation libre">
+              Rotation libre
+            </button>
+            <button class="mini-btn swap-handle" type="button" draggable="false" title="Glisser ou cliquer pour interchanger avec un autre cube">
+              &#8644; Échanger
+            </button>
+            <a class="mini-btn open-link" href="pyramide-3.html">Ouvrir &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <aside id="controls-panel" class="controls-panel" aria-label="Contrôles de l'animation">
+    <div class="controls-header">
+      <span>Paramètres des vagues</span>
+      <button id="close-controls" class="icon-btn" type="button" aria-label="Masquer les paramètres">
+        &times;
+      </button>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Palette</span>
+      <div class="palette-list" role="group" aria-label="Choix de palette">
+        <button class="palette-chip is-active" data-palette="abyss" type="button">Abysses</button>
+        <button class="palette-chip" data-palette="aurora" type="button">Aurore</button>
+        <button class="palette-chip" data-palette="amber" type="button">Or Noir</button>
+        <button class="palette-chip" data-palette="silver" type="button">Argent</button>
+      </div>
+    </div>
+
+    <div class="sliders-grid">
+      <label class="slider-item">
+        <span class="slider-meta">
+          <span>Amplitude</span>
+          <output id="amplitude-val">1.0</output>
+        </span>
+        <input id="amplitude-input" type="range" min="0.3" max="2.2" step="0.05" value="1" />
+      </label>
+
+      <label class="slider-item">
+        <span class="slider-meta">
+          <span>Vitesse</span>
+          <output id="speed-val">1.0</output>
+        </span>
+        <input id="speed-input" type="range" min="0.2" max="2.5" step="0.05" value="1" />
+      </label>
+
+      <label class="slider-item">
+        <span class="slider-meta">
+          <span>Couches</span>
+          <output id="layers-val">12</output>
+        </span>
+        <input id="layers-input" type="range" min="5" max="20" step="1" value="12" />
+      </label>
+    </div>
+
+    <div class="audio-section">
+      <div class="audio-row">
+        <span class="control-label">Musique</span>
+        <span id="audio-track-name" class="audio-track-name">Ambiance Océan</span>
+      </div>
+      <div class="audio-controls">
+        <div class="audio-sources" role="group" aria-label="Source audio">
+          <button id="music-source-ambient" class="palette-chip is-active" type="button">
+            Océan (intégré)
+          </button>
+          <label class="palette-chip file-upload-chip" for="music-file-input">
+            Choisir un fichier
+            <input id="music-file-input" type="file" accept="audio/*" hidden />
+          </label>
+        </div>
+        <label class="slider-item volume-slider">
+          <span class="slider-meta">
+            <span>Volume</span>
+            <output id="volume-val">60%</output>
+          </span>
+          <input id="volume-input" type="range" min="0" max="1" step="0.02" value="0.6" />
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <script src="audio.js"></script>
+  <script src="waves.js"></script>
+  <script src="cubes.js"></script>
+</body>
+</html>

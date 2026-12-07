@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pyramide 03 — Fond Bleu-Noir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="pyramide.css" />
+</head>
+<body data-scene="bleu-noir">
+  <canvas id="pyramid-canvas" aria-label="Pyramide fluorescente scintillante en 3D sur fond bleu-noir"></canvas>
+
+  <header class="scene-topbar">
+    <a class="scene-pill" href="index.html#cubes-section">&larr; Retour aux cubes</a>
+    <div class="scene-label">
+      <span>Cube 03 &bull; Fond Bleu-Noir</span>
+      <h1>Pyramide Scintillante</h1>
+    </div>
+    <button id="pyramid-spin-btn" class="scene-pill is-active" type="button" aria-pressed="true">
+      Rotation libre : On
+    </button>
+  </header>
+
+  <div class="scene-hint">Glissez pour faire pivoter la pyramide en 3D</div>
+
+  <script src="pyramide.js"></script>
+</body>
+</html>
